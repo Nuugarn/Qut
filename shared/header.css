@@ -31,3 +31,14 @@
   .topbar .summary-settings-btn,.topbar .company-button,.topbar .btn-pdf,.topbar .btn-reset { padding:7px 9px; font-size:12px; }
 }
 @media print { .topbar { display:none !important; } }
+
+.doc-header .doc-top {
+    background: transparent; padding: 0 0 10px;
+    display: flex; flex-direction:row; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+.doc-header .doc-badge { flex-shrink: 0; width: 250px; max-width: 45%; padding-right: 4px; text-align: right; }
+.doc-header .badge-title {
+    font-size: 17px; font-weight: 800; letter-spacing: 1px; white-space: nowrap;
+    background: var(--document-title-fill, linear-gradient(to right, #0D4067, #125A8B));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }

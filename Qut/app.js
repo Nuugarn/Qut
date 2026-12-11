@@ -19,7 +19,7 @@ const translations = {
       sellerDateAria: 'เลือกวันที่ผู้เสนอราคา', clearSellerDateAria: 'ล้างวันที่ผู้เสนอราคา',
       buyerDateAria: 'เลือกวันที่ผู้อนุมัติหรือลูกค้า', clearBuyerDateAria: 'ล้างวันที่ผู้อนุมัติหรือลูกค้า',
       confirmReset: 'ล้างข้อมูลทั้งหมดใช่ไหม?', resetDone: 'ล้างข้อมูลแล้ว ✓', presetDone: 'ใส่ข้อมูลผู้เสนอราคาแล้ว ✓',
-      companyPresetHtml: 'ช่างเกล้า Built-in<br>101/138 ซ.55 ถนนเลียบวารี แขวงโคกแฝก เขตหนองจอก กรุงเทพฯ 10530<br>โทร.091-876-8157'
+      companyPresetHtml: 'ช่างเกล้า Built-in<br>101/138 ซ.55 ถนนเลียบวารี แขวงโคกแฝก เขตหนองจอก กรุงเทพฯ 10530<br>โทร.091-876-8157<br>อีเมล. klaobuiltin.th@gmail.com'
     },
     en: {
       pageTitle: 'Quotation', topbarTitle: '📄 Quo<span>tation</span>', quotation: 'QUOTATION',
@@ -41,7 +41,7 @@ const translations = {
       sellerDateAria: 'Select preparer date', clearSellerDateAria: 'Clear preparer date',
       buyerDateAria: 'Select approval date', clearBuyerDateAria: 'Clear approval date',
       confirmReset: 'Reset all information?', resetDone: 'Information reset ✓', presetDone: 'Company details added ✓',
-      companyPresetHtml: 'Chang Klao Built-in<br>101/138 Soi 55, Liap Wari Road, Khok Faet, Nong Chok, Bangkok 10530<br>Tel. 091-876-8157'
+      companyPresetHtml: 'Chang Klao Built-in<br>101/138 Soi 55, Liap Wari Road, Khok Faet, Nong Chok, Bangkok 10530<br>Tel. 091-876-8157<br>Email: klaobuiltin.th@gmail.com'
     }
   };
 
@@ -400,6 +400,7 @@ const translations = {
     const preset = Workspace.company[currentLanguage];
     const field = document.getElementById('companyNote');
     field.value = preset.name + '\n' + preset.contact;
+    document.getElementById('issuerName').value = Workspace.companyIssuer;
     autoResize(field); syncCompanyNoteDisplay(); saveData();
     document.getElementById('companyWidget')?.classList.remove('show');
     showToast(t('presetDone'));

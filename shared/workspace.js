@@ -1,13 +1,15 @@
 (function () {
   'use strict';
+  const companyIssuer = 'สุนันทา ชะนะมาร';
   const company = {
-    th: { name: 'ช่างเกล้า Built-in', contact: '101/138 ซ.55 ถนนเลียบวารี แขวงโคกแฝก เขตหนองจอก กรุงเทพฯ 10530\nโทร.091-876-8157' },
-    en: { name: 'Chang Klao Built-in', contact: '101/138 Soi 55, Liap Wari Road, Khok Faet, Nong Chok, Bangkok 10530\nTel. 091-876-8157' }
+    th: { name: 'ช่างเกล้า Built-in', contact: '101/138 ซ.55 ถนนเลียบวารี แขวงโคกแฝก เขตหนองจอก กรุงเทพฯ 10530\nโทร.091-876-8157\nอีเมล. klaobuiltin.th@gmail.com' },
+    en: { name: 'Chang Klao Built-in', contact: '101/138 Soi 55, Liap Wari Road, Khok Faet, Nong Chok, Bangkok 10530\nTel. 091-876-8157\nEmail: klaobuiltin.th@gmail.com' }
   };
   function refreshCompanyAddress(value, includesName = false) {
     for (const preset of Object.values(company)) {
       const current = includesName ? preset.name + '\n' + preset.contact : preset.contact;
-      if (value === current.replace('101/138', '101/158')) return current;
+      const previous = current.slice(0, current.lastIndexOf('\n'));
+      if (value === previous || value === previous.replace('101/138', '101/158')) return current;
     }
     return value;
   }
@@ -84,5 +86,5 @@
     });
     new MutationObserver(updateNav).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   });
-  window.Workspace = { company, refreshCompanyAddress, printWithName, readDraft, saveDraft, clearDraft, preparePrint, clearPrint };
+  window.Workspace = { company, companyIssuer, refreshCompanyAddress, printWithName, readDraft, saveDraft, clearDraft, preparePrint, clearPrint };
 })();

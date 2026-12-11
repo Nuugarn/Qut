@@ -30,7 +30,8 @@
         <button type="button" class="company-preset" onclick="applyCompanyPreset()" data-i18n-html="companyPreset">
           ช่างเกล้า Built-in<br>
           101/138 ซ.55 ถนนเลียบวารี แขวงโคกแฝก เขตหนองจอก กรุงเทพฯ 10530<br>
-          โทร.091-876-8157
+          โทร.091-876-8157<br>
+          อีเมล. klaobuiltin.th@gmail.com
         </button>
       </div>
     </div>
@@ -50,17 +51,22 @@
   <div class="doc-header">
     <div class="doc-top">
       <div class="company-fields">
-        <label for="companyName" class="field-label" data-i18n="biller">ผู้วางบิล</label>
-        <input class="company-name-input" id="companyName" type="text" placeholder="ชื่อบริษัท / ผู้รับเหมา" data-i18n-placeholder="companyNamePlaceholder">
-        <textarea class="company-sub-input" id="companyContact" rows="2" aria-label="ที่อยู่ / เบอร์โทร / อีเมล" data-i18n-aria-label="companyContactPlaceholder" placeholder="ที่อยู่ / เบอร์โทร / อีเมล" data-i18n-placeholder="companyContactPlaceholder" oninput="resizeCompanyContact()"></textarea>
+        <input aria-label="ผู้วางบิล" data-i18n-aria-label="biller" class="company-name-input" id="companyName" type="text" placeholder="ชื่อบริษัท / ผู้รับเหมา" data-i18n-placeholder="companyNamePlaceholder">
+        <textarea class="company-sub-input" id="companyContact" rows="1" aria-label="ที่อยู่ / เบอร์โทร / อีเมล" data-i18n-aria-label="companyContactPlaceholder" placeholder="ที่อยู่ / เบอร์โทร / อีเมล" data-i18n-placeholder="companyContactPlaceholder" oninput="resizeCompanyContact()"></textarea>
+        <div class="field header-customer">
+          <label for="client-name" data-mode-th="ลูกค้า" data-mode-en="Customer">ลูกค้า</label>
+          <input id="client-name" type="text" placeholder="ชื่อผู้ว่าจ้าง / บริษัท" data-i18n-placeholder="clientPlaceholder">
+        </div>
       </div>
       <div class="doc-badge">
         <div class="badge-title" data-i18n="documentTitle">ใบวางบิล</div>
-        <label class="badge-sub" for="document-number" data-i18n="documentNumber">เลขที่เอกสาร</label>
-        <input class="doc-no-input" id="document-number" type="text" placeholder="IV-0001">
-        <label class="badge-sub" for="issue-date" data-i18n="issueDate">วันที่เอกสาร</label>
-        <input class="doc-no-input" id="issue-date" type="date" onchange="updateSigDate('issue-date','issue-date-display')">
-        <div id="issue-date-display" class="date-display"></div>
+        <div class="header-details">
+          <div class="field header-row document-detail"><label for="document-number" data-mode-th="เลขที่" data-mode-en="No.">เลขที่</label><input id="document-number" type="text"></div>
+          <div class="field header-row document-detail"><label for="issue-date" data-mode-th="วันที่" data-mode-en="Date">วันที่</label><span class="header-date"><span id="issue-date-display"></span><input id="issue-date" type="date" onchange="updateSigDate('issue-date','issue-date-display')"></span></div>
+          <div class="field header-row"><label for="payment-due-date" data-mode-th="ครบกำหนด" data-mode-en="Due date">ครบกำหนด</label><span class="header-date"><span id="payment-due-date-display"></span><input id="payment-due-date" type="date" onchange="updateSigDate('payment-due-date','payment-due-date-display')"></span></div>
+          <div class="field header-row document-detail"><label for="bill-issuer" data-mode-th="ผู้ออก" data-mode-en="Issued by">ผู้ออก</label><input id="bill-issuer" type="text"></div>
+          <div class="field header-row"><label for="reference-number" data-mode-th="อ้างอิง" data-mode-en="Reference">อ้างอิง</label><input id="reference-number" type="text"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -75,11 +81,6 @@
         <label for="project-name" data-i18n="projectName">ชื่อโครงการ / งาน</label>
         <input id="project-name" type="text" placeholder="กรอกชื่อโครงการหรืองาน" data-i18n-placeholder="projectNamePlaceholder">
       </div>
-      <div class="field">
-        <label for="client-name" data-i18n="client">ผู้ว่าจ้าง / เจ้าของโครงการ</label>
-        <input id="client-name" type="text" placeholder="ชื่อผู้ว่าจ้าง / บริษัท" data-i18n-placeholder="clientPlaceholder">
-      </div>
-      <div class="field"><label for="reference-number" data-i18n="referenceNumber">เลขอ้างอิงใบเสนอราคา / สัญญา</label><input id="reference-number" type="text"></div>
       <div class="field"><label for="client-tax" data-i18n="clientTax">เลขประจำตัวผู้เสียภาษีลูกค้า / สาขา</label><input id="client-tax" type="text"></div>
       <div class="field">
         <label for="client-contact" data-i18n="clientContact">ที่อยู่ / ข้อมูลติดต่อลูกค้า</label>
@@ -149,10 +150,6 @@
         <label for="additional-notes" data-i18n="additionalNotes">หมายเหตุเพิ่มเติม</label>
         <textarea id="additional-notes" rows="2" placeholder="รายละเอียดเพิ่มเติม / ข้อสังเกต" data-i18n-placeholder="additionalNotesPlaceholder"></textarea>
       </div>
-      <div class="field" style="margin-top:10px">
-        <label for="payment-due-date" data-i18n="paymentDueDate">วันครบกำหนดชำระ</label>
-        <input id="payment-due-date" type="date">
-      </div>
     </div>
     <div class="footer-bottom-right">
       <div class="sig-inline">
@@ -161,7 +158,7 @@
           <div class="sig-col">
             <div class="sig-col-label" data-i18n="biller">ผู้วางบิล</div>
             <div class="sig-space"></div>
-            <input class="sig-name-n" id="biller-name" type="text" placeholder="ชื่อ - นามสกุล" data-i18n-placeholder="fullName">
+            <input class="sig-name-n" id="biller-name" type="text">
             <div class="sig-date-lbl" data-i18n="date">วันที่</div>
             <input type="date" class="sig-date-pk" id="sigBillerDate"
               onchange="updateSigDate('sigBillerDate','sigBillerDisp')">
@@ -170,7 +167,7 @@
           <div class="sig-col">
             <div class="sig-col-label" data-i18n="approver">ผู้อนุมัติ</div>
             <div class="sig-space"></div>
-            <input class="sig-name-n" id="approver-name" type="text" placeholder="ชื่อ - นามสกุล" data-i18n-placeholder="fullName">
+            <input class="sig-name-n" id="approver-name" type="text">
             <div class="sig-date-lbl" data-i18n="date">วันที่</div>
             <input type="date" class="sig-date-pk" id="sigApproverDate"
               onchange="updateSigDate('sigApproverDate','sigApproverDisp')">
