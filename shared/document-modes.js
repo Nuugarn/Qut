@@ -15,7 +15,7 @@
       tag('clientTax', field('client-tax'));
       tag('reference', field('reference-number'));
       tag('project', field('project-name'));
-      tag('document', ...document.querySelectorAll('.doc-badge > :not(.badge-title)'));
+      tag('document', ...document.querySelectorAll('.doc-badge .document-detail'));
       tag('terms', field('payment-terms'));
       tag('bank', field('payment-method'));
       tag('notes', field('additional-notes'));

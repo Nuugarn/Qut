@@ -1,7 +1,7 @@
 /* Keep the original BILL editor/calculation unchanged; add only a tab draft. */
 (function () {
   let restoring = true;
-  const fields = ['companyName','companyContact','document-number','issue-date','project-name','client-name',
+  const fields = ['bill-issuer','companyName','companyContact','document-number','issue-date','project-name','client-name',
     'payment-method','payment-terms','additional-notes','biller-name','approver-name','sigBillerDate','sigApproverDate',
     'client-contact','payment-due-date','reference-number','client-tax'];
   function save() {

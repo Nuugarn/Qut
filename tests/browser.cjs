@@ -76,8 +76,8 @@ fs.mkdirSync(out, { recursive: true });
     await p.emulateMedia({ media: 'print' });
     const preparePrint = () => p.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
     await preparePrint();
-    check(!await p.locator('.sig-col').first().isVisible() && await p.locator('.sig-col').last().isVisible(),
-      'printing a date-only signature hides the unused signer');
+    check(await p.locator('.sig-col').first().isVisible() && await p.locator('.sig-col').last().isVisible(),
+      'printing a date-only signature retains both signers');
     check(!await p.locator('#approver-name').isVisible() && (await content('#sigApproverDisp')).trim(),
       'printing a date-only signature shows the date without an empty name');
     await p.emulateMedia({ media: 'screen' });
@@ -86,12 +86,16 @@ fs.mkdirSync(out, { recursive: true });
     await p.emulateMedia({ media: 'print' });
     await preparePrint();
     check(await p.locator('#biller-name + .print-value').textContent() === 'SIGNER NAME ONLY'
-      && !await p.locator('.sig-date-lbl').first().isVisible(), 'printing a name-only signature hides the empty date');
+      && await p.locator('.sig-date-lbl').first().isVisible(), 'printing a name-only signature retains the date label');
     await p.emulateMedia({ media: 'screen' });
     await p.locator('#biller-name').fill(' ');
     await p.emulateMedia({ media: 'print' });
     await preparePrint();
-    check(!await signatureSection.isVisible(), 'printing with both signatures empty hides the signature section');
+    const lines = p.locator('.sig-name-n + .print-value, .sig-date-disp');
+    check(await signatureSection.isVisible() && await lines.count() === 4 && await lines.evaluateAll(nodes =>
+      nodes.every(node => !node.textContent.trim() && node.getBoundingClientRect().height >= 20
+        && getComputedStyle(node).borderBottomStyle === 'solid')),
+      'both empty signers have printable name and date lines');
     await pdf('bill-no-signatures');
     await p.emulateMedia({ media: 'screen' });
     check(await signatureSection.isVisible(), 'signature fields stay available on screen');

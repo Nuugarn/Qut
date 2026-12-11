@@ -11,7 +11,7 @@ let rowId = 0;
       companyButton: 'ข้อมูล',
       companySettingsTitle: 'เลือกข้อมูลผู้วางบิล',
       companyMenuTitle: 'ข้อมูลผู้วางบิล',
-      companyPreset: 'ช่างเกล้า Built-in<br>101/138 ซ.55 ถนนเลียบวารี แขวงโคกแฝก เขตหนองจอก กรุงเทพฯ 10530<br>โทร.091-876-8157',
+      companyPreset: 'ช่างเกล้า Built-in<br>101/138 ซ.55 ถนนเลียบวารี แขวงโคกแฝก เขตหนองจอก กรุงเทพฯ 10530<br>โทร.091-876-8157<br>อีเมล. klaobuiltin.th@gmail.com',
       companyNamePlaceholder: 'ชื่อบริษัท / ผู้รับเหมา',
       companyContactPlaceholder: 'ที่อยู่ / เบอร์โทร / อีเมล',
       documentTitle: 'ใบวางบิล',
@@ -55,7 +55,7 @@ let rowId = 0;
       companyButton: 'Company',
       companySettingsTitle: 'Select biller information',
       companyMenuTitle: 'Biller Information',
-      companyPreset: 'Chang Klao Built-in<br>101/138 Soi 55, Liap Wari Road, Khok Faet, Nong Chok, Bangkok 10530<br>Tel. 091-876-8157',
+      companyPreset: 'Chang Klao Built-in<br>101/138 Soi 55, Liap Wari Road, Khok Faet, Nong Chok, Bangkok 10530<br>Tel. 091-876-8157<br>Email: klaobuiltin.th@gmail.com',
       companyNamePlaceholder: 'Company / Contractor name',
       companyContactPlaceholder: 'Address / Phone / Email',
       documentTitle: 'BILLING STATEMENT',
@@ -207,6 +207,7 @@ let rowId = 0;
     const preset = Workspace.company[currentLang];
     name.value = preset.name;
     contact.value = preset.contact;
+    document.getElementById('bill-issuer').value = Workspace.companyIssuer;
     resizeCompanyContact();
     setCompanyWidget(false, true);
   }
@@ -273,7 +274,7 @@ let rowId = 0;
     });
     updateControlLabels(); updateRowLabels();
     updateSigDate('sigBillerDate', 'sigBillerDisp'); updateSigDate('sigApproverDate', 'sigApproverDisp');
-    updateSigDate('issue-date', 'issue-date-display'); calcAll();
+    updateSigDate('issue-date', 'issue-date-display'); updateSigDate('payment-due-date', 'payment-due-date-display'); calcAll();
     document.querySelectorAll('textarea').forEach(resizeTextarea);
   }
 
@@ -419,20 +420,12 @@ let rowId = 0;
   function preparePrintMirrors() {
     clearPrintMirrors(); calcAll();
     const signatureSection = document.querySelector('.footer-bottom-right');
-    let hasSignature = false;
     signatureSection.querySelectorAll('.sig-col').forEach(column => {
-      const name = column.querySelector('.sig-name-n');
       const date = column.querySelector('.sig-date-pk');
       updateSigDate(date.id, column.querySelector('.sig-date-disp').id);
-      const hasName = Boolean(name.value.trim());
-      const hasDate = Boolean(date.value);
-      name.classList.toggle('is-empty', !hasName);
-      column.classList.toggle('is-empty', !hasName && !hasDate);
-      hasSignature ||= hasName || hasDate;
     });
-    signatureSection.classList.toggle('is-empty', !hasSignature);
     document.querySelectorAll('.wrapper input, .wrapper textarea').forEach(input => {
-      if (input.closest('.no-print') || input.matches('.sig-date-pk, .sig-name-n.is-empty, #issue-date')) return;
+      if (input.closest('.no-print') || input.matches('.sig-date-pk, .header-date input')) return;
       const mirror = document.createElement('span');
       mirror.className = 'print-value';
       if (input.classList.contains('right')) mirror.classList.add('right');

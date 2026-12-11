@@ -211,11 +211,10 @@ textarea { resize: vertical; }
   .footer-bottom-left { display: grid; grid-template-columns: 1.2fr 1fr; padding: 14px 0 18px; gap: 16px; }
   .footer-bottom-left .field { break-inside: avoid; }
   .footer-bottom-right { padding-top: 14px; break-inside: avoid; }
-  .footer-bottom-right.is-empty,
-  .sig-col.is-empty,
-  .sig-name-n.is-empty,
-  .sig-col:has(.sig-date-pk.is-empty) :is(.sig-date-lbl, .sig-date-disp) { display: none; }
-  .sig-col:nth-child(2) { grid-column: 2; }
+  .sig-name-n + .print-value, .sig-date-disp {
+    min-height: 7mm;
+    border-bottom: 1px solid #66766d;
+  }
   .sig-inline-title { margin-bottom: 10px; font-size: 10px; }
   .sig-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding: 0 18px; }
   .sig-col-label { font-size: 11px; }
@@ -237,3 +236,30 @@ textarea { resize: vertical; }
 .planner-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .planner-actions button { min-height: 40px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 7px; background: #fff; color: var(--primary); font: inherit; }
 .planner-actions button[type="submit"] { background: var(--primary); color: #fff; }
+
+.doc-header { margin-bottom:4px; }
+body[data-section="bill"] .doc-header .badge-title {
+  color:var(--primary); background:none; -webkit-text-fill-color:currentColor;
+}
+.doc-header .company-fields { width:50%; flex:none; display:flex; flex-direction:column; gap:4px; }
+.doc-header .company-fields input, .doc-header .company-fields textarea {
+  width:100%; border:0; border-bottom:1px dashed var(--border); border-radius:0;
+  background:transparent; font:12px/1.5 'Sarabun',sans-serif; color:var(--text);
+  padding:4px 0; margin:0; min-height:0; resize:none;
+}
+.doc-header .field { margin:0; }
+.doc-header .field label { margin:0; color:var(--muted); font-size:11px; font-weight:700; }
+.doc-header .header-customer { padding:4px 0; }
+.header-details { display:grid; gap:4px; margin-top:1.5em; }
+.doc-header .header-row { display:flex; flex-direction:row; align-items:center; gap:6px; text-align:left; }
+.header-row > input:not([hidden]), .header-row > .header-date, .header-row > .print-value {
+  width:58%; margin-left:auto; min-width:0; padding:2px 0; border:0;
+  background:transparent; font:11px/1.6 'Sarabun',sans-serif; color:var(--text);
+}
+.header-row > .header-date { position:relative; min-height:24px; }
+.header-date input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.header-date:focus-within { outline:1px solid var(--primary); }
+@media print {
+  .header-date input { display:none; }
+  .doc-header .company-fields .print-value { font-size:12px; margin:0; }
+}
