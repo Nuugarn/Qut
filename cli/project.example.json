@@ -1,0 +1,26 @@
+{
+  "quote": {
+    "companyNote": "บ้านไม้ตัวอย่าง\nกรุงเทพมหานคร",
+    "custName": "คุณลูกค้า ตัวอย่าง",
+    "docNo": "QT-2026-0001",
+    "docDate": "2026-11-01",
+    "quoteProject": "งานบิ้วอินห้องครัว",
+    "items": [
+      {"name":"ตู้ครัวล่างพร้อมท็อป","qty":1,"unit":"ชุด","price":50000},
+      {"name":"ตู้แขวนพร้อมติดตั้ง","qty":1,"unit":"ชุด","price":30000}
+    ]
+  },
+  "number": "PS-2026-0001",
+  "date": "2026-11-02",
+  "completionDate": "2026-12-15",
+  "plan": [
+    {"description":"ตกลงจ้างและสั่งวัสดุ","percentage":40,"amount":32000,"paidDate":"2026-11-02","paidAmount":32000,"receiptNo":"RC-0001","method":"โอนเงิน"},
+    {"description":"ผลิตเสร็จ พร้อมเข้าติดตั้ง","percentage":40,"amount":32000,"invoiceNo":"INV-0002","invoiceDate":"2026-12-01","dueDate":"2026-12-05"},
+    {"description":"ติดตั้งเสร็จและตรวจรับงาน","percentage":20,"amount":16000}
+  ],
+  "handoverNo": "HO-0001",
+  "handoverDate": "2026-12-15",
+  "warranty": "ตัวอย่างเงื่อนไขรับประกันงานติดตั้ง 1 ปี",
+  "warrantyEnd": "2027-12-15",
+  "notes": "ตัวอย่างเอกสารสำหรับทดสอบเท่านั้น"
+}

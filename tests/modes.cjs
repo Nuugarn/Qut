@@ -82,7 +82,7 @@ const {createServer} = require('../serve.cjs');
           if (await page.locator('html').getAttribute('lang') !== language) await page.locator('#languageToggle').click();
           await page.evaluate(()=>document.fonts.ready);
           const title = await page.locator('.badge-title').innerText();
-          check(title.includes(language === 'en' ? (mode === 'simple' ? 'Preliminary' : bill ? 'BILLING' : 'QUOTATION') : mode === 'simple' ? 'เบื้องต้น' : bill ? 'ใบวางบิล' : 'ใบเสนอราคา'),`${app}: ${mode} ${language} title`);
+          check(title.includes(language === 'en' ? (mode === 'simple' ? 'Preliminary' : bill ? 'PAYMENT' : 'QUOTATION') : mode === 'simple' ? 'เบื้องต้น' : bill ? 'ใบแบ่งงวดชำระเงิน' : 'ใบเสนอราคา'),`${app}: ${mode} ${language} title`);
           await page.pdf({path:path.join(out,`${app}-${mode}-${language}.pdf`),format:'A4',printBackground:true});
           if (language === 'th' && mode !== 'custom') await page.screenshot({path:path.join(out,`${app}-${mode}.png`),fullPage:true});
         }

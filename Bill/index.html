@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ใบวางบิล</title>
+<title>ใบแบ่งงวดชำระเงิน</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="../shared/workspace.css">
@@ -11,11 +11,12 @@
 <link rel="stylesheet" href="../shared/document-modes.css">
 <link rel="stylesheet" href="../shared/row-order.css">
 <script src="../shared/workspace.js"></script>
+<link rel="stylesheet" href="../Project/menu.css">
 </head>
 <body data-section="bill">
 
 <header class="topbar">
-  <span class="topbar-title" data-i18n="documentTitle">ใบวางบิล</span>
+  <span class="topbar-title" data-i18n="documentTitle">ใบแบ่งงวดชำระเงิน</span>
   <div class="topbar-actions">
     <button class="summary-settings-btn language-toggle no-print" id="languageToggle" type="button" onclick="setLanguage(currentLang === 'th' ? 'en' : 'th')" data-i18n-title="switchLanguageAria" data-i18n-aria-label="switchLanguageAria">
       <span aria-hidden="true">🌐</span><span data-i18n="switchLanguageText">EN</span>
@@ -45,7 +46,7 @@
 
 <main class="wrapper" id="main">
   <p id="validation-message" class="validation-message" role="status" aria-live="polite" tabindex="-1"></p>
-  <article class="document-sheet" aria-label="ใบวางบิล" data-i18n-aria-label="documentTitle">
+  <article class="document-sheet" aria-label="ใบแบ่งงวดชำระเงิน" data-i18n-aria-label="documentTitle">
 
   <!-- DOC HEADER -->
   <div class="doc-header">
@@ -59,7 +60,7 @@
         </div>
       </div>
       <div class="doc-badge">
-        <div class="badge-title" data-i18n="documentTitle">ใบวางบิล</div>
+        <div class="badge-title" data-i18n="documentTitle">ใบแบ่งงวดชำระเงิน</div>
         <div class="header-details">
           <div class="field header-row document-detail"><label for="document-number" data-mode-th="เลขที่" data-mode-en="No.">เลขที่</label><input id="document-number" type="text"></div>
           <div class="field header-row document-detail"><label for="issue-date" data-mode-th="วันที่" data-mode-en="Date">วันที่</label><span class="header-date"><span id="issue-date-display"></span><input id="issue-date" type="date" onchange="updateSigDate('issue-date','issue-date-display')"></span></div>
@@ -209,5 +210,8 @@
 <script src="./installments.js"></script>
 <script src="../shared/quote-number.js"></script>
 <script src="../shared/document-modes.js"></script>
+<script src="../shared/quote-input.js"></script>
+<script src="../Project/model.js"></script>
+<script src="./documents.js"></script>
 </body>
 </html>

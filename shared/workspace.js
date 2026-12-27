@@ -66,7 +66,7 @@
   function updateNav() {
     const en = document.documentElement.lang === 'en';
     document.getElementById('nav-qut').textContent = en ? 'Quotation' : 'ใบเสนอราคา';
-    document.getElementById('nav-bill').textContent = en ? 'Billing statement' : 'ใบวางบิล';
+    document.getElementById('nav-bill').textContent = en ? 'Payment schedule' : 'ใบแบ่งงวดชำระเงิน';
     document.querySelector('.section-toggle').setAttribute('aria-label', en ? 'Choose document type' : 'เลือกประเภทเอกสาร');
     notice();
   }
@@ -77,7 +77,7 @@
     const toggle = document.createElement('summary'); toggle.className = 'section-toggle';
     const arrow = document.createElement('span'); arrow.className = 'section-arrow'; arrow.textContent = '▾'; arrow.setAttribute('aria-hidden','true');
     const nav = document.createElement('nav'); nav.className = 'section-menu'; nav.setAttribute('aria-label', 'QUT / BILL');
-    nav.innerHTML = '<a id="nav-qut" href="../Qut/index.html">ใบเสนอราคา</a><a id="nav-bill" href="../Bill/index.html">ใบวางบิล</a>';
+    nav.innerHTML = '<a id="nav-qut" href="../Qut/index.html">ใบเสนอราคา</a><a id="nav-bill" href="../Bill/index.html">ใบแบ่งงวดชำระเงิน</a>';
     nav.querySelector(current === 'qut' ? '#nav-qut' : '#nav-bill').setAttribute('aria-current', 'page');
     title.replaceWith(picker); toggle.append(title, arrow); picker.append(toggle, nav); updateNav();
     document.addEventListener('click', event => { if (!picker.contains(event.target)) picker.open = false; });

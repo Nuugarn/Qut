@@ -9,7 +9,9 @@
     "test:modes": "node tests/modes.cjs",
     "test:pages": "node tests/pages.cjs",
     "quote": "node cli/quote.cjs",
-    "test:quote": "node --test tests/quote.test.cjs"
+    "test:quote": "node --test tests/quote.test.cjs",
+    "doc": "node cli/doc.cjs",
+    "test:docs": "node --test tests/doc.test.cjs"
   },
   "dependencies": {
     "playwright-core": "1.66.1"
