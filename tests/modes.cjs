@@ -16,7 +16,15 @@ const {createServer} = require('../serve.cjs');
     for (const app of ['Qut','Bill']) {
       const bill = app === 'Bill';
       await page.goto(`${base}/${app}/index.html`);
-      check(await page.locator('#document-mode').inputValue() === 'full',`${app}: default full`);
+      check(await page.locator('#document-mode').inputValue() === 'custom',app + ': default custom');
+      const checked = await page.locator('.mode-options input:checked').evaluateAll(nodes => nodes.map(n => n.dataset.group));
+      assert.deepEqual(checked, ['people',bill ? 'reference' : 'project','document','notes','signatures']);
+      assert.equal(await page.locator('.mode-options input').count(),bill ? 11 : 7);
+      if (bill) assert.ok(await page.locator('#show-amount-words').isChecked());
+      assert.equal(await page.locator(bill ? '#project-name' : '#quoteProject').isVisible(),!bill);
+      assert.ok(!await page.locator(bill ? '#payment-terms' : '#quoteTerms').isVisible());
+      assert.ok(!await page.locator(bill ? '#payment-method' : '#quoteBank').isVisible());
+      await setMode('full');
       const person = bill ? '#client-name' : '#custName';
       await page.locator(person).fill('HIDDEN-CUSTOMER ทดสอบ');
       await page.locator(bill ? '#project-name' : '#quoteProject').fill('HIDDEN-PROJECT โครงการ');

@@ -4,7 +4,14 @@
     const bill = document.body.dataset.section === 'bill';
     const key = bill ? 'bill-mode' : 'qut-mode';
     const saved = Workspace.readDraft(key) || {};
-    const state = { mode: ['simple','full','custom'].includes(saved.mode) ? saved.mode : 'full', custom: saved.custom || {} };
+    // Existing custom drafts store only changed boxes. Unlisted boxes used to be on.
+    const defaults = bill
+      ? { clientContact:false, clientTax:false, project:false, terms:false, bank:false, due:false }
+      : { terms:false, bank:false };
+    const state = {
+      mode: ['simple','full','custom'].includes(saved.mode) ? saved.mode : 'custom',
+      custom: saved.custom || defaults
+    };
     const groups = {};
     const tag = (name, ...nodes) => { groups[name] = nodes.filter(Boolean); };
     const byId = id => document.getElementById(id);
