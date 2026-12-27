@@ -10,6 +10,14 @@ function fill({ values, items, missing, language }) {
     byId(id).value = value;
     if (byId(id).value !== value.replace(/\r\n?/g,'\n')) throw Error('Check field: ' + id);
   }
+  // The web defaults hide payment details. Print them when explicitly supplied.
+  for (const [group, value] of [['terms', values.quoteTerms], ['bank', values.quoteBank]]) {
+    const option = document.querySelector('[data-group="' + group + '"]');
+    if (value && !option.checked) {
+      option.checked = true;
+      option.dispatchEvent(new Event('change'));
+    }
+  }
   document.querySelector('.number-printed').textContent = values.docNo;
   byId('showWht').checked = byId('whtToggle').checked = !!values.whtRate;
   byId('discountEnabled').checked = !!values.discountValue;
