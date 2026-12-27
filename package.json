@@ -7,6 +7,11 @@
     "test": "node --test tests/money.test.cjs tests/bill.test.cjs tests/amount-words.test.cjs",
     "test:browser": "node tests/browser.cjs",
     "test:modes": "node tests/modes.cjs",
-    "test:pages": "node tests/pages.cjs"
+    "test:pages": "node tests/pages.cjs",
+    "quote": "node cli/quote.cjs",
+    "test:quote": "node --test tests/quote.test.cjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
   }
 }
