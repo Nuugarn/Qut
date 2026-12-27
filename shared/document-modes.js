@@ -88,7 +88,7 @@
       else byId('custName').parentElement.classList.toggle('mode-hidden', simple);
       document.querySelector('.badge-title').textContent = simple
         ? (bill ? (en ? 'Preliminary Payment Schedule' : 'รายการชำระเงินเบื้องต้น') : (en ? 'Preliminary Quotation' : 'ใบเสนอราคาเบื้องต้น'))
-        : (bill ? (en ? 'BILLING STATEMENT' : 'ใบวางบิล') : (en ? 'QUOTATION' : 'ใบเสนอราคา'));
+        : (bill ? (en ? 'PAYMENT SCHEDULE' : 'ใบแบ่งงวดชำระเงิน') : (en ? 'QUOTATION' : 'ใบเสนอราคา'));
       if (bill) {
         const projectCard = byId('project-name').closest('.card');
         projectCard.classList.toggle('mode-hidden', !Array.from(projectCard.querySelectorAll('.field')).some(node => !node.classList.contains('mode-hidden')));

@@ -3,7 +3,7 @@ let rowId = 0;
 
   const translations = {
     th: {
-      pageTitle: 'ใบวางบิล',
+      pageTitle: 'ใบแบ่งงวดชำระเงิน',
       appTitle: '🧾 ใบ<span>วางบิล</span>',
       languageSelector: 'เลือกภาษา',
       savePdf: 'พิมพ์ / บันทึก PDF',
@@ -14,7 +14,7 @@ let rowId = 0;
       companyPreset: 'ช่างเกล้า Built-in<br>101/138 ซ.55 ถนนเลียบวารี แขวงโคกแฝก เขตหนองจอก กรุงเทพฯ 10530<br>โทร.091-876-8157<br>อีเมล. klaobuiltin.th@gmail.com',
       companyNamePlaceholder: 'ชื่อบริษัท / ผู้รับเหมา',
       companyContactPlaceholder: 'ที่อยู่ / เบอร์โทร / อีเมล',
-      documentTitle: 'ใบวางบิล',
+      documentTitle: 'ใบแบ่งงวดชำระเงิน',
       documentNumber: 'เลขที่เอกสาร',
       projectInfo: 'ข้อมูลโครงการ',
       projectName: 'ชื่อโครงการ / งาน',
@@ -47,7 +47,7 @@ let rowId = 0;
       deleteRow: 'ลบงวดนี้'
     },
     en: {
-      pageTitle: 'Billing Statement',
+      pageTitle: 'Payment Schedule',
       appTitle: '🧾 Billing <span>Statement</span>',
       languageSelector: 'Select language',
       savePdf: 'Print / Save PDF',
@@ -58,7 +58,7 @@ let rowId = 0;
       companyPreset: 'Chang Klao Built-in<br>101/138 Soi 55, Liap Wari Road, Khok Faet, Nong Chok, Bangkok 10530<br>Tel. 091-876-8157<br>Email: klaobuiltin.th@gmail.com',
       companyNamePlaceholder: 'Company / Contractor name',
       companyContactPlaceholder: 'Address / Phone / Email',
-      documentTitle: 'BILLING STATEMENT',
+      documentTitle: 'PAYMENT SCHEDULE',
       documentNumber: 'Document No.',
       projectInfo: 'Project Information',
       projectName: 'Project / Job Name',
@@ -98,7 +98,7 @@ let rowId = 0;
     incompleteTitle: 'ตรวจสอบข้อมูลก่อนพิมพ์',
     incompleteIntro: 'ข้อมูลต่อไปนี้ยังไม่ครบ คุณสามารถกลับไปแก้ไขหรือพิมพ์ต่อได้',
     backToEdit: 'กลับไปแก้', printAnyway: 'พิมพ์ต่อ', missingAmounts: 'จำนวนเงินของรายการที่กรอก',
-    workspaceTitle: 'สร้างใบวางบิล', workspaceSubtitle: 'จัดทำเอกสารเรียกเก็บเงินตามงวด พร้อมพิมพ์เป็น PDF',
+    workspaceTitle: 'สร้างใบแบ่งงวดชำระเงิน', workspaceSubtitle: 'จัดทำเอกสารเรียกเก็บเงินตามงวด พร้อมพิมพ์เป็น PDF',
     localNotice: 'ข้อมูลอยู่ในหน้านี้เท่านั้น ปิดหรือรีเฟรชหน้าแล้วข้อมูลจะหาย',
     summaryCount: 'จำนวนงวด', summaryTotal: 'ยอดเรียกเก็บรวม', summaryPercent: 'เปอร์เซ็นต์รวม',
     amountHint: 'เปอร์เซ็นต์ใช้เป็นข้อมูลอ้างอิง ยอดรวมคำนวณจากจำนวนเงินที่กรอกเท่านั้น',

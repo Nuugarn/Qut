@@ -1,0 +1,7 @@
+.project-menu { position:relative; }
+.project-menu summary { list-style:none; white-space:nowrap; }
+.project-menu nav { position:absolute; right:0; top:calc(100% + 9px); padding:7px; background:white; border:1px solid #d7e2df; border-radius:11px; width:252px; box-shadow:0 12px 32px #132f2930; }
+.project-menu nav > * { display:block; width:100%; padding:10px 12px; border:0; border-radius:6px; font:600 14px Sarabun,sans-serif; background:white; color:#174d41; text-decoration:none; text-align:left; cursor:pointer; }
+.project-menu nav button { border-bottom:1px solid #e4eeeb; color:#25659a; }
+.project-menu nav > *:hover { background:#eaf5f1; }
+@media(max-width:640px){ .project-menu nav {position:fixed;left:12px;right:12px;top:120px;width:auto;} }
