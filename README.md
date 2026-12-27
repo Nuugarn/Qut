@@ -76,3 +76,33 @@ npm test
 
 Repo นี้สร้างใหม่จาก working copies ของ Qut/Bill ไม่ได้แก้หรือย้าย repo เดิม
 ไม่มี Git remote, commit หรือ deployment รายละเอียดที่มาดู docs/PROVENANCE.md
+
+## ออกใบเสนอราคาจากแชตผ่าน CLI
+
+ส่งข้อความดิบในแชตได้เลย ผู้ช่วยตรวจคำผิดที่ชัดเจนและจัดข้อมูลเป็น JSON ก่อนเรียก CLI
+คงชื่อเฉพาะ รุ่นสินค้า และตัวเลขตามต้นฉบับ ถ้าไม่แน่ใจให้แจ้งผู้ใช้
+ไม่เดาจำนวน ราคา วันที่ เลขที่เอกสาร บริษัท หรือภาษี เก็บข้อมูลจริงและ PDF ไว้นอก Git
+CLI รับ JSON เท่านั้น ไม่มีการเรียก AI ภายนอก ไม่ต้องเปิดเว็บหรือใช้ Computer Use
+
+ติดตั้งสำหรับ CLI ครั้งแรกด้วย Node.js 22+ และ Microsoft Edge ที่ติดตั้งในเครื่อง
+ถ้าใช้ Chromium อื่นให้ตั้ง BROWSER_EXECUTABLE เป็นพาธไฟล์โปรแกรม
+
+```sh
+npm install
+node cli/quote.cjs cli/example.json example.pdf
+npm run test:quote
+```
+
+ใช้ - แทนชื่อไฟล์ JSON เพื่ออ่าน UTF-8 จาก stdin ได้ โดยระบุพาธ PDF ใหม่ที่โฟลเดอร์มีอยู่แล้ว
+โปรแกรมใช้แบบพิมพ์ Qut และสูตรเงินเดิมผ่าน Edge แบบ headless ปิดคำขอ HTTP/HTTPS ใช้ฟอนต์ในเครื่อง
+ผลลัพธ์ stdout เป็น JSON มี output, total และ incompleteRows (ลำดับเริ่มที่ 1)
+ถ้าตัวเลขผิดรูปแบบ ยอดขัดกัน หรือมีไฟล์ชื่อนี้แล้ว จะหยุดด้วย exit code ที่ไม่ใช่ 0
+
+- items เป็นรายการอย่างน้อยหนึ่งแถว แต่ละแถวใช้ name, detail, qty, unit, price (ราคาต่อหน่วย) และ amount (ยอดทั้งแถว)
+- ระบุ amount อย่างเดียวได้สำหรับราคาเหมา ถ้าระบุทั้ง qty, price และ amount ยอดต้องตรงกัน
+- ถ้าไม่มี amount และขาด qty หรือ price จะเว้นยอดแถวนั้นและยอดสรุปทั้งหมด โดย total เป็น null เลข 0 ถือเป็นข้อมูลที่ให้มา
+- ข้อมูลข้อความใช้ custName, companyNote, issuerName, docNo, docRef, quoteProject, remarks, quoteTerms, quoteBank, sigSeller, sigBuyer
+- วันที่ docDate, dueDate, sigSellerDate, sigBuyerDate ใช้ YYYY-MM-DD ค.ศ. ภาษา language ใช้ th หรือ en
+- ตัวเลขไม่ใส่จุลภาค จำนวนเงินทศนิยมไม่เกิน 2 ตำแหน่ง จำนวนและอัตราไม่เกิน 4 ตำแหน่ง
+- ส่วนลด discountValue ใช้ discountMode เป็น amount (บาท) หรือ percent ส่วนเพิ่มใช้ extraCost อัตราหัก ณ ที่จ่ายใช้ whtRate
+- vatMode ใช้ none (ค่าเริ่มต้น ไม่เพิ่มภาษี), exclusive (บวก 7%) หรือ inclusive (รวม 7% แล้ว)
