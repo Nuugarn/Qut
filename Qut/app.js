@@ -270,8 +270,13 @@ const translations = {
   function formatPriceDisplay(id) {
     const row = document.getElementById('row-' + id);
     if (!row) return;
-    const cents = Money.cents(row.querySelector('.price-input').value);
-    row.querySelector('.price-display').textContent = cents === null ? '—' : fmt(cents / 100);
+    row.querySelector('.price-display').textContent = formatUnitPrice(row.querySelector('.price-input').value);
+  }
+
+  function formatUnitPrice(value) {
+    if (!value.trim()) return '';
+    const cents = Money.cents(value);
+    return cents === null ? '—' : fmt(cents / 100);
   }
 
   function hidePriceInput(id) {
@@ -319,10 +324,10 @@ const translations = {
       <td class="td-num-val"><input class="item-input qty-input" type="text" value="1" inputmode="decimal" oninput="calcRow(${id}); saveData()"></td>
       <td class="td-num-val"><input class="item-input unit-input" type="text" placeholder="${t('unitPlaceholder')}" oninput="saveData()"></td>
       <td class="td-num-val">
-        <span class="item-input price-display" role="button" tabindex="0" aria-label="${t('unitPrice')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPriceInput(${id})}" onclick="showPriceInput(${id})" style="cursor:text;">0</span>
-        <input class="item-input price-input" type="text" value="0" inputmode="decimal" style="display:none;" onblur="hidePriceInput(${id})" oninput="calcRow(${id}); saveData()">
+        <span class="item-input price-display" role="button" tabindex="0" aria-label="${t('unitPrice')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPriceInput(${id})}" onclick="showPriceInput(${id})" style="cursor:text;"></span>
+        <input class="item-input price-input" type="text" inputmode="decimal" style="display:none;" onblur="hidePriceInput(${id})" oninput="calcRow(${id}); saveData()">
       </td>
-      <td class="td-num-val"><input class="item-total item-input" id="rt-${id}" type="text" value="0.00" readonly aria-label="${t('amount')}"></td>
+      <td class="td-num-val"><input class="item-total item-input" id="rt-${id}" type="text" readonly aria-label="${t('amount')}"></td>
     `;
     RowOrder.label(row, currentLanguage);
     body.appendChild(row);
@@ -344,7 +349,7 @@ const translations = {
       const amount = Money.line(qty.value, price.value);
       markInvalid(qty, Money.decimal(qty.value,4) === null);
       markInvalid(price, Money.cents(price.value) === null || (amount === null && Money.decimal(qty.value,4) !== null));
-      row.querySelector('.item-total').value = amount === null ? '—' : fmt(amount/100);
+      row.querySelector('.item-total').value = !price.value.trim() ? '' : amount === null ? '—' : fmt(amount/100);
       if (amount === null) invalid = true; else subtotal += amount;
     });
     const extra = document.getElementById('extraCost'), discount = document.getElementById('discountValue'), rate = document.getElementById('whtRate');
@@ -476,7 +481,14 @@ const translations = {
     }
     saveData(); Workspace.printWithName('รายการเสนอราคา', 'docNo'); return true;
   }
-  window.addEventListener('beforeprint', () => { calcTotal(); syncCompanyNoteDisplay(); Workspace.preparePrint(document.getElementById('form-area')); });
+  window.addEventListener('beforeprint', () => {
+    calcTotal();
+    syncCompanyNoteDisplay();
+    Workspace.preparePrint(document.getElementById('form-area'));
+    document.querySelectorAll('.price-input + .print-value').forEach(mirror => {
+      mirror.textContent = formatUnitPrice(mirror.previousElementSibling.value);
+    });
+  });
   window.addEventListener('afterprint', () => Workspace.clearPrint(document.getElementById('form-area')));
   function showToast(msg) {
     const t = document.getElementById('toast');
