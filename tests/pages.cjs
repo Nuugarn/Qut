@@ -18,7 +18,7 @@ const {createServer} = require('../serve.cjs');
     page.on('pageerror',error => errors.push(error.message));
     page.on('response',response => { if (response.url().startsWith(base) && response.status() >= 400) missing.push(response.url()); });
     await page.goto(base + '/Qut/'); await page.waitForURL('**/Qut/Qut/index.html');
-    assert.equal(await page.locator('#document-mode').inputValue(),'full');
+    assert.equal(await page.locator('#document-mode').inputValue(),'custom');
     await page.locator('#custName').fill('PAGES-CUSTOMER');
     await page.locator('.section-toggle').click(); await page.locator('#nav-bill').click();
     assert.equal(new URL(page.url()).pathname,'/Qut/Bill/index.html');
