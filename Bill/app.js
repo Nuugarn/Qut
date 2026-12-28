@@ -4,7 +4,7 @@ let rowId = 0;
   const translations = {
     th: {
       pageTitle: 'ใบแบ่งงวดชำระเงิน',
-      appTitle: '🧾 ใบ<span>วางบิล</span>',
+      appTitle: '🧾 ใบแบ่งงวด<span>ชำระเงิน</span>',
       languageSelector: 'เลือกภาษา',
       savePdf: 'พิมพ์ / บันทึก PDF',
       switchLanguageText: 'EN', switchLanguageAria: 'Switch to English',
@@ -48,7 +48,7 @@ let rowId = 0;
     },
     en: {
       pageTitle: 'Payment Schedule',
-      appTitle: '🧾 Billing <span>Statement</span>',
+      appTitle: '🧾 Payment <span>Schedule</span>',
       languageSelector: 'Select language',
       savePdf: 'Print / Save PDF',
       switchLanguageText: 'ไทย', switchLanguageAria: 'เปลี่ยนเป็นภาษาไทย',
@@ -392,7 +392,7 @@ let rowId = 0;
       });
       if (missing.length) { showPrintWarning(missing); return false; }
     }
-    Workspace.printWithName('รายการชำระตามงวด', 'document-number');
+    Workspace.printWithName(currentLang === 'en' ? 'Payment Schedule' : 'รายการชำระตามงวด', 'document-number');
     return true;
   }
 

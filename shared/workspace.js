@@ -16,7 +16,7 @@
 
   function printWithName(label, sourceId) {
     const number = document.getElementById(sourceId).value.trim();
-    const serial = number.match(/^(?:QT|BL)-\d{4}-(\d{1,4})$/i)?.[1] || number;
+    const serial = number.match(/^(?:QT|PS|BL)-\d{4}-(\d{1,4})$/i)?.[1] || number;
     const safeSerial = serial.replace(/[<>:"/\\|?*]/g, '-');
     const previousTitle = document.title;
     document.title = safeSerial ? label + ' (' + safeSerial + ')' : label;

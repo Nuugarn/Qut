@@ -9,8 +9,10 @@ button{background:#ffffff21;color:white;cursor:pointer;border:0}
 button:disabled{opacity:.5;cursor:default}
 main{max-width:1170px;margin:26px auto;padding:0 15px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px}
 aside{background:white;border-radius:12px;padding:18px;align-self:start}
+aside [hidden]{display:none}
 aside label{display:block;margin-bottom:12px;font-weight:600}
 aside input,aside select,textarea{font-weight:400;display:block;width:100%;margin-top:5px}
+aside textarea{min-height:70px;resize:vertical}
 aside p{color:#607673;font-size:13px}
 #error{color:#9d371a;padding:20px;background:#fff6ed}
 #error:empty{display:none}
