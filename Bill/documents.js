@@ -4,7 +4,6 @@
   menu.className = 'project-menu no-print';
   menu.innerHTML = `<summary class="summary-settings-btn">เอกสารโครงการ ▾</summary>
     <nav><button id="link-quote">ดึงข้อมูลจากใบเสนอราคา</button>
-    <a href="../Project/index.html?type=ps">ใบแบ่งงวดชำระเงิน</a>
     <a href="../Project/index.html?type=inv">ใบเบิกเงินรายงวด</a>
     <a href="../Project/index.html?type=rc">ใบเสร็จรับเงิน</a>
     <a href="../Project/index.html?type=ho">ใบส่งมอบและรับประกันงาน</a></nav>`;
@@ -67,7 +66,7 @@
       p.plan = p.plan.map((r,i)=>({...old.plan[i],...r}));
       Workspace.saveDraft('project',{...old,...p});
     } else {
-      if (old && !confirm('งานหรืองวดเปลี่ยนไป แทนที่ร่างเอกสารและข้อมูลรับเงินในแท็บนี้? โปรดบันทึกไฟล์งานเดิมก่อน')) {
+      if (old && !confirm('งานหรืองวดเปลี่ยนไป หากไปต่อ ข้อมูลใบเบิก ใบเสร็จ ยอดรับเงิน และใบส่งมอบเดิมจะถูกล้าง ยืนยันหรือไม่?')) {
         e.preventDefault(); return;
       }
       Workspace.saveDraft('project',p);

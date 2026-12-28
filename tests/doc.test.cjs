@@ -24,14 +24,15 @@ test('one project balances charges separately from payments',()=>{
   assert.throws(()=>compute(p,'ho'));
 });
 
-test('quote to schedule, invoice, receipt and portable project',async t=>{
+test('quote to schedule, invoice, receipt and tab drafts',async t=>{
   const server = createServer();
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>{server.closeAllConnections();server.close();});
   const browser = await chromium.launch(process.env.BROWSER_EXECUTABLE ?
     {executablePath:process.env.BROWSER_EXECUTABLE}:{channel:'msedge'});
   t.after(()=>browser.close());
-  const p = await browser.newPage({viewport:{width:1440,height:960}});
+  const context = await browser.newContext({viewport:{width:1440,height:960}});
+  const p = await context.newPage();
   p.setDefaultTimeout(4000);
   const errors = [];
   p.on('pageerror',e=>errors.push(e.message));
@@ -64,13 +65,28 @@ test('quote to schedule, invoice, receipt and portable project',async t=>{
   await p.selectOption('#row','2');
   await p.selectOption('#type','inv');
   assert.match(await p.innerText('#sheet'),/16,000.00/);
-  const downloaded = p.waitForEvent('download');
-  await p.click('#save');
-  const data = JSON.parse(require('fs').readFileSync(await (await downloaded).path(),'utf8'));
+  assert.equal(await p.locator('#type option[value=ps], #save, #load, input[type=file]').count(),0);
+  await p.click('a[href*="Bill/"]');
+  await p.reload();
+  assert.equal(await p.inputValue('.row-description'),'สั่งวัสดุ');
+  assert.equal(await p.locator('a[href$="type=ps"]').count(),0);
+  await p.click('.project-menu summary');
+  await p.click('a[href$="type=rc"]');
+  assert.equal(await p.inputValue('#paidAmount'),'32000');
+  const data = await p.evaluate(()=>JSON.parse(sessionStorage.getItem('qut-bill:v1:project')));
   assert.equal(data.quote.custName,'ชื่อลูกค้าทดสอบ');
   assert.equal(compute(data,'rc',1).received,3200000);
+  await p.selectOption('#row','2');
+  await p.selectOption('#type','inv');
   await p.reload();
   assert.equal(await p.inputValue('#row'),'2');
   assert.match(await p.innerText('#sheet'),/16,000.00/);
+  await p.goto(base+'/Project/index.html?type=ps');
+  await p.waitForURL('**/Bill/index.html');
+  await p.close();
+  const fresh = await context.newPage();
+  await fresh.goto(base+'/Project/index.html?type=rc');
+  assert.ok(await fresh.isDisabled('#print'));
+  assert.equal(await fresh.locator('#paidAmount').count(),0);
   assert.deepEqual(errors,[]);
 });
