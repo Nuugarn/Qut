@@ -19,16 +19,28 @@
     return;
   }
   if (Object.hasOwn(titles,type)) el('type').value = type;
+  let renderRequest;
+  function showPreview(show) {
+    el('request').hidden = !renderRequest || show;
+    document.body.classList.toggle('editing-request',!el('request').hidden);
+    el('view').textContent = show ? t('กลับไปแก้ไข','Edit request') : t('ตัวอย่างก่อนพิมพ์','Print preview');
+  }
+  el('view').onclick = () => showPreview(!el('request').hidden);
+  el('receipt').onclick = () => {
+    el('type').value = 'rc';
+    el('type').onchange();
+  };
   function preview() {
     try {
       if (!p) throw Error(t('ไปที่แก้ไขงวดชำระเงิน แล้วเลือกเอกสารจากเมนูเอกสารโครงการ','Open the payment schedule and choose a document from Project documents.'));
-      draw(p,el('type').value,p.manual ? 1 : Number(el('row').value));
+      if (renderRequest) renderRequest();
+      else draw(p,el('type').value,Number(el('row').value));
       el('sheet').hidden = false;
-      el('print').disabled = false;
+      el('view').disabled = el('print').disabled = false;
       el('error').textContent = '';
     } catch (e) {
       el('sheet').hidden = true;
-      el('print').disabled = true;
+      el('view').disabled = el('print').disabled = true;
       el('error').textContent = e.message;
     }
   }
@@ -62,34 +74,22 @@
       }
     }
     const row = p?.plan[manual ? 0 : Number(el('row').value)-1];
-    if (type==='inv') input(row,[['invoiceNo',t('เลขที่ใบเบิก','Request no.')],['invoiceDate',t('วันที่เบิก','Request date'),'date'],['dueDate',t('กำหนดชำระ','Due date'),'date']]);
-    if (manual) {
-      input(p,[['installment',t('งวดที่','Installment no.')]]);
-      input(row,[
-        ['description',t('รายละเอียดงาน','Description'),'long'],
-        ['amount',t('ยอดเบิก (บาท)','Requested amount (THB)'),'money'],
-        ['percentage',t('สัดส่วน (%)','Share (%)')]
-      ]);
-      input(p,[
-        ['customer',t('ลูกค้า','Client')],['contact',t('ที่อยู่ / ติดต่อ','Address / contact'),'long'],
-        ['tax',t('เลขผู้เสียภาษี','Tax ID')],['project',t('โครงการ','Project')],
-        ['reference',t('อ้างอิงใบเสนอราคา','Quotation ref.')],['number',t('อ้างอิงใบแบ่งงวด','Schedule ref.')],
-        ['company',t('บริษัท / ข้อมูลติดต่อ','Company / contact'),'long'],['issuerName',t('ผู้จัดทำ','Prepared by')],
-        ['terms',t('เงื่อนไข','Payment terms'),'long'],['bank',t('บัญชีรับชำระ','Bank details'),'long'],
-        ['notes',t('หมายเหตุ','Notes'),'long']
-      ]);
-    } else if (type==='inv' && row) {
-      input(row,[
-        ['invoiceDescription',t('รายละเอียดที่เบิก','Request description'),'long',row.description],
-        ['invoiceAmount',t('ยอดเบิก (บาท)','Requested amount (THB)'),'money',row.amount]
-      ]);
-      const note = document.createElement('p');
-      note.textContent = t('เว้นว่างเพื่อใช้รายละเอียดและยอดตามงวด','Leave blank to use the scheduled description and amount.');
-      el('fields').append(note);
-    }
+    el('request').replaceChildren();
+    renderRequest = type === 'inv' && row ? requestEditor({
+      p,row,n:manual ? 1 : Number(el('row').value),t,refresh:preview,
+      save:() => sessionStorage.setItem(manual ? manualKey : key,JSON.stringify(p))
+    }) : null;
+    showPreview(false);
+    el('view').hidden = !renderRequest;
+    el('receipt').hidden = !renderRequest || manual;
+    el('receipt').textContent = t('เปิดใบเสร็จงวดนี้','Open receipt for this installment');
+    el('guide').hidden = type !== 'rc' && !manual;
+    el('guide').textContent = manual
+      ? t('ใบเบิกที่กรอกเองไม่เชื่อมกับใบเสร็จ หากต้องการบันทึกรับเงิน ให้สร้างแผนงวดก่อน','Manual requests are separate. Create a schedule to record payments.')
+      : t('กรอกยอดและวันที่เมื่อได้รับเงินจริงเท่านั้น ระบบบันทึกยอดทันทีในแท็บนี้ แม้ยังไม่ได้พิมพ์ รับเงินได้หนึ่งรายการต่องวด','Enter the amount and date only after receiving payment. This tab records one payment per installment even before printing.');
     if (type==='rc') input(row,[['receiptNo',t('เลขที่ใบเสร็จ','Receipt no.')],['paidAmount',t('ยอดรับจริง (บาท)','Amount received (THB)')],['paidDate',t('วันที่รับเงินจริง','Payment date'),'date'],['method',t('วิธีชำระ / อ้างอิง','Payment method / reference')]]);
     if (type==='ho') input(p,[['handoverNo',t('เลขที่ใบส่งมอบ','Handover no.')],['handoverDate',t('วันที่ส่งมอบ','Handover date'),'date'],['scope',t('รายละเอียดงาน','Scope of work'),'long'],['pending',t('รายการที่ต้องแก้ไข','Outstanding work'),'long'],['fixDate',t('กำหนดแก้ไข','Correction deadline'),'date'],['warranty',t('เงื่อนไขรับประกัน','Warranty terms'),'long'],['warrantyEnd',t('รับประกันถึง','Warranty ends'),'date']]);
-    input(p,[['completionDate',t('กำหนดงานเสร็จ','Completion date'),'date']]);
+    if (type !== 'inv') input(p,[['completionDate',t('กำหนดงานเสร็จ','Completion date'),'date']]);
     preview();
   }
   function init() {

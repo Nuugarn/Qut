@@ -47,3 +47,34 @@ h3{margin-top:24px;font-size:16px}
  #sheet{padding:0;min-height:0;box-shadow:none}
  tr,footer,.summary,.pair{break-inside:avoid}
 }
+
+aside button{width:100%;background:#185443;margin-top:12px}
+#receipt{background:#e5f2ec;color:#174f42}
+#guide,.hint{color:#506e65;font-size:13px;margin:12px 0}
+.settings{border-block:1px solid #dce8e4;padding:12px 0}
+.settings summary{cursor:pointer;font-weight:700;color:#174f42}
+.settings label{display:flex;align-items:center;gap:9px;margin:12px 0 0;font-weight:400}
+.settings input{width:17px;height:17px;margin:0;accent-color:#174f42}
+#request{background:white;padding:5%;box-shadow:0 6px 24px #174f4212;border-top:4px solid #165543}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+#request label{color:#526d64;font-size:13px}
+#request label:not([hidden]){display:block;margin-bottom:10px}
+#request input,#request textarea{display:block;width:100%;min-width:0;padding:6px 4px;font-size:15px;border:0;border-radius:0;border-bottom:1px dashed #b9cfc7;margin:0}
+#request textarea{resize:vertical;min-height:60px;field-sizing:content}
+#request #company{min-height:98px}
+#request :is(input,textarea):focus{outline:2px solid #478f78;background:#f5fcf9}
+.request-item{display:grid;grid-template-columns:12fr 58fr 30fr;margin-top:20px;background:#174f42;align-items:stretch;gap:1px;border:1px solid #174f42;margin-bottom:14px}
+.request-item.manual{grid-template-columns:12fr 45fr 18fr 25fr}
+#request .request-item>:not([hidden]){min-width:0;margin:0;background:linear-gradient(#174f42 34px,#f3f9f6 34px);color:white;padding:7px 9px;font-size:13px}
+#request .request-item :is(input,textarea,b){display:block;color:#193f39;margin-top:12px;background:transparent}
+#request .request-item input{text-align:right}
+.request-totals .summary{width:100%;margin-top:16px}
+@media screen{.editing-request #sheet{display:none}}
+@media print{#request{display:none}}
+@media screen and (max-width:1050px){
+  aside{min-width:0}
+  .columns{display:block}
+  .request-item,.request-item.manual{display:block}
+  #request .request-item>:not([hidden]){border-bottom:1px solid #174f42}
+  #request .request-item input{text-align:left}
+}
