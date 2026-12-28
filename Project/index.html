@@ -3,10 +3,9 @@
 <title>เอกสารโครงการ</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <nav><a href="../Qut/index.html">ใบเสนอราคา</a><a href="../Bill/index.html">แก้ไขงวดชำระเงิน</a><select id="type" aria-label="เอกสาร"></select>
-<button id="load">เปิดไฟล์งาน</button><input type="file" hidden id="file" accept=".json">
-<button id="save">บันทึกไฟล์งาน</button><button id="print">พิมพ์ / บันทึก PDF</button></nav>
-<main><aside><label id="choose">งวดที่<select id="row"></select></label>
-<div id="fields"></div><p>บันทึกไฟล์งานเพื่อใช้ต่อในแชตหรือเปิดครั้งถัดไป ข้อมูลในแท็บเป็นร่างชั่วคราว</p></aside>
+<button id="language">EN</button><button id="print">พิมพ์ / บันทึก PDF</button></nav>
+<main><aside><label id="source"><span></span><select id="mode"></select></label><label id="choose"><span>งวดที่</span><select id="row"></select></label>
+<div id="fields"></div><p>เก็บร่างอัตโนมัติในแท็บนี้ รีเฟรชได้ เมื่อปิดแท็บร่างจะหาย</p></aside>
 <div><p id="error" role="alert"></p><article id="sheet"></article></div></main>
 <script src="../shared/money.js"></script><script src="../shared/quote-input.js"></script>
 <script src="../shared/amount-words.js"></script><script src="model.js"></script><script src="render.js"></script><script src="editor.js"></script>

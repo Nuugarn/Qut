@@ -4,7 +4,7 @@ let rowId = 0;
   const translations = {
     th: {
       pageTitle: 'ใบแบ่งงวดชำระเงิน',
-      appTitle: '🧾 ใบ<span>วางบิล</span>',
+      appTitle: '🧾 ใบแบ่งงวด<span>ชำระเงิน</span>',
       languageSelector: 'เลือกภาษา',
       savePdf: 'พิมพ์ / บันทึก PDF',
       switchLanguageText: 'EN', switchLanguageAria: 'Switch to English',
@@ -48,7 +48,7 @@ let rowId = 0;
     },
     en: {
       pageTitle: 'Payment Schedule',
-      appTitle: '🧾 Billing <span>Statement</span>',
+      appTitle: '🧾 Payment <span>Schedule</span>',
       languageSelector: 'Select language',
       savePdf: 'Print / Save PDF',
       switchLanguageText: 'ไทย', switchLanguageAria: 'เปลี่ยนเป็นภาษาไทย',
@@ -99,7 +99,7 @@ let rowId = 0;
     incompleteIntro: 'ข้อมูลต่อไปนี้ยังไม่ครบ คุณสามารถกลับไปแก้ไขหรือพิมพ์ต่อได้',
     backToEdit: 'กลับไปแก้', printAnyway: 'พิมพ์ต่อ', missingAmounts: 'จำนวนเงินของรายการที่กรอก',
     workspaceTitle: 'สร้างใบแบ่งงวดชำระเงิน', workspaceSubtitle: 'จัดทำเอกสารเรียกเก็บเงินตามงวด พร้อมพิมพ์เป็น PDF',
-    localNotice: 'ข้อมูลอยู่ในหน้านี้เท่านั้น ปิดหรือรีเฟรชหน้าแล้วข้อมูลจะหาย',
+    localNotice: 'รีเฟรชได้ ข้อมูลจะหายเมื่อปิดแท็บ',
     summaryCount: 'จำนวนงวด', summaryTotal: 'ยอดเรียกเก็บรวม', summaryPercent: 'เปอร์เซ็นต์รวม',
     amountHint: 'เปอร์เซ็นต์ใช้เป็นข้อมูลอ้างอิง ยอดรวมคำนวณจากจำนวนเงินที่กรอกเท่านั้น',
     issueDate: 'วันที่ออกเอกสาร', detailsHeading: 'ข้อมูลเอกสาร',
@@ -123,7 +123,7 @@ let rowId = 0;
     incompleteIntro: 'The following information is missing. You can edit it or continue printing.',
     backToEdit: 'Back to edit', printAnyway: 'Print anyway', missingAmounts: 'Amounts for entered items',
     workspaceTitle: 'Create a billing statement', workspaceSubtitle: 'Prepare progress billing and print a PDF',
-    localNotice: 'Information stays on this page only. Closing or refreshing clears it.',
+    localNotice: 'Drafts survive refresh until you close this tab.',
     summaryCount: 'Installments', summaryTotal: 'Total billing', summaryPercent: 'Total percentage',
     amountHint: 'Percentages are for reference. Totals use only the amounts entered.', issueDate: 'Issue date',
     detailsHeading: 'Document details', billerInfo: 'Biller information', documentInfo: 'Document details', paymentInfo: 'Payment and notes',
@@ -392,7 +392,7 @@ let rowId = 0;
       });
       if (missing.length) { showPrintWarning(missing); return false; }
     }
-    Workspace.printWithName('รายการชำระตามงวด', 'document-number');
+    Workspace.printWithName(currentLang === 'en' ? 'Payment Schedule' : 'รายการชำระตามงวด', 'document-number');
     return true;
   }
 
